@@ -1,0 +1,61 @@
+<app-back-button></app-back-button>
+<app-logout-button></app-logout-button>
+<h3 class="text-center">Book Appointment</h3>
+
+<div class="card p-4 col-md-4 mx-auto">
+
+  <!-- Department -->
+  <label>Department</label>
+  <select class="form-select mb-3"
+          [(ngModel)]="selectedDepartment"
+          (change)="onDepartmentChange()">
+    <option value="">Select</option>
+    <option *ngFor="let d of departments">{{ d }}</option>
+  </select>
+
+  <!-- Doctor -->
+  <label>Doctor</label>
+  <select class="form-select mb-3"
+          [(ngModel)]="selectedDoctor"
+          (change)="onDoctorChange()"
+          [disabled]="!doctors.length">
+    <option value="">Select</option>
+    <option *ngFor="let d of doctors" [ngValue]="d">
+      {{ d.firstName }} {{ d.lastName }}
+    </option>
+  </select>
+
+  <!-- Date -->
+  <label>Date</label>
+  <select class="form-select mb-3"
+          [(ngModel)]="selectedDate"
+          (change)="onDateChange()"
+          [disabled]="!selectedDoctor">
+    <option value="">Select</option>
+    <option *ngFor="let d of dates" [value]="d">
+      {{ d }}
+    </option>
+  </select>
+
+  <!-- Time Slots -->
+  <label>Available Time Slots</label>
+
+  <div class="d-flex flex-wrap gap-2 mt-2">
+    <button *ngFor="let slot of timeSlots"
+            class="btn"
+            [ngClass]="{
+              'btn-success': !isBooked(slot),
+              'btn-secondary disabled': isBooked(slot),
+              'btn-primary': selectedSlot === slot
+            }"
+            [disabled]="isBooked(slot)"
+            (click)="selectedSlot = slot">
+      {{ slot }}
+    </button>
+  </div>
+
+  <button class="btn btn-primary mt-4"
+          (click)="bookAppointment()">
+    Confirm Booking
+  </button>
+</div>

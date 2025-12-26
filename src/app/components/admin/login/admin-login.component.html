@@ -1,0 +1,20 @@
+<app-back-button></app-back-button>
+<app-home-button></app-home-button>
+<h3 class="text-center">Admin Login</h3>
+
+<div class="card p-3 col-md-4 mx-auto">
+  <input class="form-control mb-2"
+         placeholder="Username"
+         [(ngModel)]="login.username">
+
+  <input type="password"
+         class="form-control mb-3"
+         placeholder="Password"
+         [(ngModel)]="login.password">
+
+  <button class="btn btn-dark w-100"
+          (click)="submit()"
+          [disabled]="loading">
+    {{ loading ? 'Logging in...' : 'Login' }}
+  </button>
+</div>

@@ -1,0 +1,33 @@
+<app-back-button></app-back-button>
+<app-logout-button></app-logout-button>
+<h3 class="text-center">My Appointments</h3>
+
+<div class="card col-md-8 mt-3 mx-auto">
+  <table class="table table-bordered bg-white">
+    <tr>
+      <th>ID</th>
+      <th>Doctor</th>
+      <th>Department</th>
+      <th>Date</th>
+      <th>Time</th>
+      <th>Status</th>
+      <th>Action</th>
+    </tr>
+
+    <tr *ngFor="let a of appointments; trackBy: trackById">
+      <td>{{ a.id }}</td>
+      <td>{{ a.doctorName }}</td>
+      <td>{{ a.department }}</td>
+      <td>{{ a.date }}</td>
+      <td>{{ a.time }}</td>
+      <td>{{ a.status }}</td>
+      <td>
+        <button class="btn btn-danger btn-sm" *ngIf="a.status === 'BOOKED' || a.status === 'IN_PROGRESS'"
+          (click)="cancelAppointment(a.id, a.status)">
+          Cancel
+        </button>
+      </td>
+    </tr>
+
+  </table>
+</div>

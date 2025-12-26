@@ -9,3 +9,5 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes)
   ]
 };
+
+export const API_BASE = 'http://localhost:9029/hospital';

@@ -1,0 +1,6 @@
+.navbar-overlay {
+  background-color: rgba(0, 0, 0, 0.5); /* TRANSPARENT */
+  position: fixed;
+  width: 100%;
+  z-index: 1000;
+}

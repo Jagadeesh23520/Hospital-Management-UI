@@ -1,0 +1,20 @@
+<app-back-button></app-back-button>
+<app-logout-button></app-logout-button>
+<h4 class="text-center">Doctors List</h4>
+
+<div class="card col-md-6 mx-auto">
+  <table class="table table-bordered bg-white" *ngIf="!loading">
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Department</th>
+      <th>Phone</th>
+    </tr>
+    <tr *ngFor="let d of doctors">
+      <td>{{ d.id }}</td>
+      <td>{{ d.firstName }} {{ d.lastName }}</td>
+      <td>{{ d.department }}</td>
+      <td>{{ d.phone }}</td>
+    </tr>
+  </table>
+</div>

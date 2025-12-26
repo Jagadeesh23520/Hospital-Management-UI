@@ -1,0 +1,26 @@
+<app-back-button></app-back-button>
+<app-logout-button></app-logout-button>
+<h4 class="text-center">All Appointments</h4>
+
+<div class="card col-md-10 mx-auto">
+<table class="table table-striped bg-white mt-3" *ngIf="!loading">
+  <tr>
+    <th>ID</th>
+    <th>Patient</th>
+    <th>Doctor</th>
+    <th>Department</th>
+    <th>Date</th>
+    <th>Time</th>
+    <th>Status</th>
+  </tr>
+  <tr *ngFor="let a of appointments">
+    <td>{{ a.id }}</td>
+    <td>{{ a.patientName }}</td>
+    <td>{{ a.doctorName }}</td>
+    <td>{{ a.department }}</td>
+    <td>{{ a.date }}</td>
+    <td>{{ a.time }}</td>
+    <td>{{ a.status }}</td>
+  </tr>
+</table>
+</div>

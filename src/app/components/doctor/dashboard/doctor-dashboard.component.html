@@ -1,0 +1,46 @@
+<app-back-button></app-back-button>
+<app-logout-button></app-logout-button>
+<h3 class="text-center">Doctor Dashboard</h3>
+
+<div *ngIf="loading">Loading appointments...</div>
+
+<div class="card col-md-8 mx-auto">
+    <table class="table table-bordered" *ngIf="!loading">
+        <tr>
+            <th>ID</th>
+            <th>Patient</th>
+            <th>Patient Phone</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        <tr *ngFor="let a of appointments; trackBy: trackById">
+            <td>{{ a.id }}</td>
+            <td>{{ a.patientName }}</td>
+            <td>{{ a.phoneNumber }}</td>
+            <td>{{ a.date }}</td>
+            <td>{{ a.time }}</td>
+            <td>{{ a.status }}</td>
+            <td>
+                <!-- BOOKED -->
+                <button class="btn btn-warning btn-sm me-1" *ngIf="a.status === 'BOOKED'"
+                    (click)="updateStatus(a.id, 'IN_PROGRESS')">
+                    In-Progress
+                </button>
+
+                <!-- IN PROGRESS -->
+                <button class="btn btn-success btn-sm me-1" *ngIf="a.status === 'IN_PROGRESS'"
+                    (click)="updateStatus(a.id, 'SOLVED')">
+                    Solve
+                </button>
+
+                <button class="btn btn-danger btn-sm" *ngIf="a.status === 'IN_PROGRESS'"
+                    (click)="updateStatus(a.id, 'REJECTED')">
+                    Reject
+                </button>
+            </td>
+        </tr>
+    </table>
+</div>

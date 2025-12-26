@@ -1,0 +1,15 @@
+<app-back-button></app-back-button>
+<app-home-button></app-home-button>
+<h3 class="text-center">Patient Registration</h3>
+
+<div class="card p-3 col-md-4 mx-auto">
+  <input class="form-control mb-2" placeholder="First Name" [(ngModel)]="patient.firstName">
+  <input class="form-control mb-2" placeholder="Last Name" [(ngModel)]="patient.lastName">
+  <input class="form-control mb-2" placeholder="Username" [(ngModel)]="patient.username">
+  <input type="password" class="form-control mb-2" placeholder="Password" [(ngModel)]="patient.password">
+  <input class="form-control mb-3" placeholder="Phone Number" [(ngModel)]="patient.phone">
+
+  <button class="btn btn-success w-100" (click)="register()" [disabled]="loading">
+    {{ loading ? 'Registering...' : 'Register' }}
+  </button>
+</div>

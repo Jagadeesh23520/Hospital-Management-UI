@@ -1,0 +1,26 @@
+<app-back-button></app-back-button>
+<app-logout-button></app-logout-button>
+<h3 class="text-center">Admin Dashboard</h3>
+
+<div class="row mt-4">
+  <div class="col-md-4">
+    <button class="btn btn-primary w-100"
+            (click)="go('/admin/patients')">
+      View Patients
+    </button>
+  </div>
+
+  <div class="col-md-4">
+    <button class="btn btn-success w-100"
+            (click)="go('/admin/doctors')">
+      View Doctors
+    </button>
+  </div>
+
+  <div class="col-md-4">
+    <button class="btn btn-warning w-100"
+            (click)="go('/admin/appointments')">
+      View Appointments
+    </button>
+  </div>
+</div>
